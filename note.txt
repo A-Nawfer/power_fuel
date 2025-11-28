@@ -1,0 +1,44 @@
+super admin username: power_fuel
+super admin password: PowerFuel@123
+
+---------------------------------------
+---------------------------------------
+
+{% extends 'super_admin/base.html' %}
+{% load static %}
+
+{% block title %}{% endblock %}
+
+{% block styles %}{% endblock %}
+
+{% block content %}{% endblock %}
+
+{% block content2 %}{% endblock %}
+
+{% block scripts %}{% endblock %}
+
+---------------------------------------
+---------------------------------------
+
+# admin_password = Django_User.objects.make_random_password(length=8)
+# encrypted_admin_password = make_password(admin_password)
+# print(admin_password)
+# print(encrypted_admin_password)
+
+---------------------------------------
+---------------------------------------
+
+Email: niroshana.e@gmail.com
+Password: Nirosha@123
+
+Email: manojitht@mail.com
+Password: manojithT@123
+
+Email: arun@mail.com
+Password: vNS93qX8
+
+Email: fuelstation61@gmail.com
+Password: Da3yquLz
+
+Email: k.mendis@mail.com
+Password: Mendis123!

@@ -1,0 +1,80 @@
+{% extends 'fuel_station/base.html' %}
+{% load static %}
+
+
+{% block title %}Dashboard | Power Fuel{% endblock %}
+
+
+{% block styles %}{% endblock %}
+
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Dashboard</h1>
+</div>
+
+<div class="row mb-2">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header h5">Total Requests</div>
+            <div class="card-body">
+                <p class="card-title">Total Requests</p>
+                <h3 class="card-text text-end">{{ req_count }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-secondary mb-3">
+            <div class="card-header h5">Pending Requests</div>
+            <div class="card-body">
+                <p class="card-title">Total Pending Requests</p>
+                <h3 class="card-text text-end">{{ pReq_count }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header h5">Completed Requests</div>
+            <div class="card-body">
+                <p class="card-title">Total Completed Requests</p>
+                <h3 class="card-text text-end">{{ sReq_count }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-2">
+    <div class="col-12">
+        <div
+            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h5">Recent Requests</h1>
+        </div>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Token Number</th>
+                    <th scope="col">Fuel Type</th>
+                    <th scope="col">Requested Quota</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rr in recent_req %}
+                <tr>
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td>{{ rr.request_token }}</td>
+                    <td>{{ rr.fuel_type }}</td>
+                    <td>{{ rr.requesting_quota }}</td>
+                    <td>{{ rr.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block scripts %}{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'consumer/base.html' %}
+{% load static %}
+
+{% block title %}Fuel Request | Power Fuel{% endblock %}
+
+{% block styles %}
+<style>
+    .container {
+        max-width: 960px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div
+        class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Fuel Request</h1>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-8 col-xl-8">
+            <h4 class="mt-3 mb-4 text-center">Fuel Request Form</h4>
+            <form class="needs-validation" method="post" enctype="multipart/form-data"
+                action="{% url 'send_fuel_request' %}" novalidate>
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label for="token_no" class="form-label">Token</label>
+                        <div class="input-group has-validation">
+                            <input type="number" class="form-control bg-white" id="token_no" name="token_no"
+                                placeholder="" value="" required>
+                            <button class="btn btn-secondary btn" id="generateToken" type="button">Generate
+                                Token</button>
+                            <div class="invalid-feedback">
+                                Please generate token.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="fuelStation" class="form-label">Fuel Station</label>
+                        <select class="form-select" id="fuelStation" name="fuel_station" required>
+                            <option selected disabled value="">Select Fuel Station</option>
+                            {% for i in fsList %}
+                            <option value="{{ i.branch_code }}">{{ i.branch_name }} - {{ i.location }}</option>
+                            {% endfor %}
+                        </select>
+                        <div class="invalid-feedback">
+                            Please select the fuel station.
+                        </div>
+                    </div>
+                    
+                    <div class="col-sm-6">
+                        <label for="fuelType" class="form-label">Fuel Type</label>
+                        <input type="text" id="fuelType" name="fuel_type" class="form-control bg-white" placeholder=""
+                            value="{{ vdObj.fuel_type }}" readonly required>
+                        <div class="invalid-feedback">
+                            Requesting quota is required.
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="requestedQuota" class="form-label">Requesting Quota</label>
+                        <div class="input-group has-validation">
+                            <input type="number" id="requestedQuota" name="requested_quota" class="form-control"
+                                placeholder="" required>
+                            <span class="input-group-text">Ltr(s)</span>
+                            <div class="invalid-feedback">
+                                Requesting quota is required.
+                            </div>
+                        </div>
+                        <p class="text-end mt-1 me-2 text-secondary">Your balance quota: {{ vdObj.fuel_quota }}</p>
+                    </div>
+
+                    <div class="col-12">
+                        <button class="mt-4 w-100 btn btn-primary btn-lg" type="submit">Send Request</button>
+                    </div>
+
+                    <div class="mt-5 mb-3">
+                        {% for message in messages %}
+                        <div class="alert {{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+
+                        <!-- <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            Thank you for your request. We will get back to you as quickly as we can. 
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div> -->
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block content2 %}{% endblock %}
+
+{% block scripts %}
+<!-- form-validation JS -->
+<script src="{% static 'js/form-validation.js' %}"></script>
+
+<script>
+    $(function () {
+        $('.nav li a').each(function () {
+            $('a.requests').addClass('active');
+        });
+    });
+
+    function randomInteger(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    document.getElementById("generateToken").addEventListener("click", generateToken);
+
+    function generateToken() {
+        inputToken = document.getElementById("token_no")
+        token = randomInteger(100000, 999999)
+        inputToken.value = token
+    };
+</script>
+{% endblock %}

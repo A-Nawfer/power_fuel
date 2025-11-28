@@ -1,0 +1,64 @@
+{% extends 'consumer/base.html' %}
+{% load static %}
+
+{% block title %}Home | Power Fuel{% endblock %}
+
+{% block styles %}{% endblock %}
+
+{% block content %}
+<div class="p-3">
+    <div class="col-lg-6 text-center border border-1 bg-light mx-auto p-3 mb-3 rounded-3">
+        <span class="fw-bold">Welcome Back, {{ consumerObj.fullname }}</span>
+    </div>
+
+    <div class="col-lg-6 card mx-auto mb-4">
+        <h5 class="card-header bg-primary text-white">Vehicle Details</h5>
+        <div class="card-body">
+            <div class="row g-3 mt-1 mb-3">
+                <div>
+                    <label class="form-label">Vehicle Type</label>
+                    <input type="text" class="form-control bg-white border border-1" value="{{ vehicleType }}" readonly>
+                </div>
+
+                <div>
+                    <label class="form-label">Vehicle Number</label>
+                    <input type="text" class="form-control bg-white border border-1" value="{{ vehicleNumber }}"
+                        readonly>
+                </div>
+
+                <div>
+                    <label class="form-label">Fuel type</label>
+                    <input type="text" class="form-control bg-white border border-1" value="{{ fuelType }}" readonly>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 card mx-auto mb-4">
+        <h5 class="card-header bg-success text-white">Fuel Quota Details</h5>
+        <div class="card-body">
+            <div class="row g-3 mt-1 mb-3">
+                <div>
+                    <label class="form-label">Eligible Weekly Quota</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-white border border-1" value="{{ eligibleQuota }}"
+                            readonly>
+                        <span class="input-group-text">Ltr(s)</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">Balance Weekly Quota</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-white border border-1" value="{{ fuelQuota }}"
+                            readonly>
+                        <span class="input-group-text">Ltr(s)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}{% endblock %}

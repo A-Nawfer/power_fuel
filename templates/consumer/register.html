@@ -1,0 +1,217 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+    <title>Register | Power Fuel</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
+    <!-- Custom CSS -->
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
+
+    <style>
+        .bd-placeholder-img {
+            font-size: 1.125rem;
+            text-anchor: middle;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none;
+        }
+
+        @media (min-width: 768px) {
+            .bd-placeholder-img-lg {
+                font-size: 3.5rem;
+            }
+        }
+        
+    </style>
+</head>
+
+<body>
+    <main class="form-register">
+        <div class="mb-3">
+            {% for message in messages %}
+            <div class="alert {{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+        <form class="needs-validation" method="post" action=""
+            oninput='c_password.setCustomValidity(c_password.value != password.value ? "Confirm Passwords does not match with Password" : "")'
+            novalidate>
+            {% csrf_token %}
+            <div class="mb-4 text-center">
+                <img src="{% static 'images/pf-logo.png' %}" alt="" width="150px">
+            </div>
+
+            <h1 class="h3 mb-3 fw-bold text-center">Please Register</h1>
+
+            <div class="text-center mt-4 mb-3 pb-3 border-bottom">
+                <p>
+                    Already have an account? <a href="{% url 'consumer_login' %}">Login</a>
+                </p>
+            </div>
+
+            <h3 class="mb-4 pb-3 border-bottom">Personal Details</h3>
+
+            <div class="form-floating">
+                <input type="text" class="form-control" id="floatingFullname" placeholder="Full Name" name="full_name"
+                    required>
+                <label for="floatingFullname">Full Name</label>
+                <div class="invalid-feedback">
+                    Full name is required.
+                </div>
+            </div>
+
+            <div class="row g-2">
+                <div class="col">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="floatingNIC"
+                            pattern="^(?:19|20)?\d{2}[0-9]{10}|[0-9]{9}[x|X|v|V]$" placeholder="NIC Number"
+                            name="nic_number" required>
+                        <label for="floatingNIC">NIC Number</label>
+                        <div class="invalid-feedback">
+                            Valid NIC number is required.
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="floatingMobile" pattern="^[0-9]{10}$"
+                            placeholder="Mobile Number" name="mobile_number" required>
+                        <label for="floatingMobile">Mobile Number</label>
+                        <div class="invalid-feedback">
+                            Valid 10 digits mobile number is required.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-floating">
+                <input type="text" class="form-control" id="floatingAddress" placeholder="Address" name="address"
+                    required>
+                <label for="floatingAddress">Address</label>
+                <div class="invalid-feedback">
+                    Address is required.
+                </div>
+            </div>
+
+            <div class="form-floating">
+                <input type="email" class="form-control" id="floatingEmail" placeholder="email" name="email" required>
+                <label for="floatingEmail">Email</label>
+                <div class="invalid-feedback">
+                    Valid email is required.
+                </div>
+            </div>
+
+            <div class="form-floating">
+                <input type="password" class="form-control" id="floatingPassword"
+                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                    placeholder="Password" name="password" required>
+                <label for="floatingPassword">Password</label>
+                <div class="invalid-feedback">
+                    Valid password is required. (Minimum eight characters, at least one uppercase letter, one lowercase
+                    letter, one number and one
+                    special character.)
+                </div>
+            </div>
+
+            <div class="form-floating">
+                <input type="password" class="form-control" id="floatingCPassword"
+                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                    placeholder="Confirm Password" name="c_password" required>
+                <label for="floatingCPassword">Confirm Password</label>
+                <div class="invalid-feedback">
+                    Confirm Password must be match with Password.
+                </div>
+            </div>
+
+            <h3 class="mb-4 mt-4 pb-3 pt-3 border-bottom border-top">Vehicle Details</h3>
+
+            <div class="form-floating">
+                <select class="form-select" id="vehicleType" name="vehicle_type" required>
+                    <option selected disabled value="">Select Vehicle Type</option>
+                    <option value="Bike">Bike</option>
+                    <option value="Three-Wheel">Three-Wheel</option>
+                    <option value="Quadricycle">Quadricycle</option>
+                    <option value="Car">Car</option>
+                    <option value="Van">Van</option>
+                    <option value="Bus">Bus</option>
+                    <option value="Lorry">Lorry</option>
+                    <option value="Special Purpose Vehicle">Special Purpose Vehicle</option>
+                    <option value="Land Vehicle">Land Vehicle</option>
+                </select>
+                <label for="floatingVType">Vehicle Type</label>
+                <div class="invalid-feedback">
+                    Vehicle type is required.
+                </div>
+            </div>
+
+            <div class="form-floating">
+                <input type="text" class="form-control" id="floatingVNo"
+                    pattern="^([A-Z]{1,2})\s([A-Z]{1,3})\s([0-9]{4}(?<!0{4}))" placeholder="Vehicle Number"
+                    name="vehicle_number" required>
+                <label for="floatingVNo">Vehicle Number</label>
+                <div class="invalid-feedback">
+                    Valid vehicle number is required. (Format : PP LLL DDDD)
+                </div>
+            </div>
+
+            <div class="form-floating">
+                <input type="text" class="form-control" id="floatingChassisNo" pattern="\b[(A-H|J-N|P|R-Z|0-9)]{17}\b"
+                    placeholder="Chassis Number" name="chassis_number" required>
+                <label for="floatingChassisNo">Chassis Number</label>
+                <div class="invalid-feedback">
+                    Valid 17 digits chassis number is required.
+                </div>
+            </div>
+
+            <div class="form-floating">
+                <select class="form-select" id="fuelType" name="fuel_type" required>
+                    <option selected disabled value="">Select Fuel Type</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                </select>
+                <label for="fuelType" class="form-label">Fuel Type</label>
+                <div class="invalid-feedback">
+                    Fuel type is required.
+                </div>
+            </div>
+
+            <div class="col-12 mt-4 pb-3 pt-3 border-top">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+                    <label class="form-check-label" for="invalidCheck">
+                        Agree to <a href="#">terms and conditions</a>
+                    </label>
+                    <div class="invalid-feedback">
+                        You must agree before submitting.
+                    </div>
+                </div>
+            </div>
+
+            <button class="w-100 btn btn-lg btn-primary mt-4 mb-3" type="submit">Register</button>
+        </form>
+    </main>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
+        integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
+        crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.js"
+        integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.min.js"
+        integrity="sha384-Atwg2Pkwv9vp0ygtn1JAojH0nYbwNJLPhwyoVbhoPwBhjQPR5VtM2+xf0Uwh9KtT"
+        crossorigin="anonymous"></script>
+    <!-- form-validation JS -->
+    <script src="{% static 'js/form-validation.js' %}"></script>
+</body>
+
+</html>

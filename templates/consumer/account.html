@@ -1,0 +1,137 @@
+{% extends 'consumer/base.html' %}
+{% load static %}
+
+{% block title %}Account | Power Fuel{% endblock %}
+
+{% block styles %}{% endblock %}
+
+{% block content %}
+<div class="p-3">
+    {% for message in messages %}
+    <div class="col-lg-5 mx-auto mb-3">
+        <div class="alert {{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="col-lg-5 card mx-auto mb-4">
+        <h5 class="card-header bg-primary text-white">Account Details</h5>
+        <div class="card-body">
+            <div class="row g-3 mt-1 mb-3">
+                <div class="col-12">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control bg-white border border-1" value="{{ user.fullname }}"
+                        readonly>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Email</label>
+                    <input type="text" class="form-control bg-white border border-1" value="{{ user.email }}" readonly>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">NIC Number</label>
+                    <input type="text" class="form-control bg-white border border-1" value="{{ consumer.nic_number }}"
+                        readonly>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="text" class="form-control bg-white border border-1"
+                        value="{{ consumer.mobile_number }}" readonly>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Address</label>
+                    <input type="text" class="form-control bg-white border border-1" value="{{ consumer.address }}"
+                        readonly>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5 card mx-auto mb-4">
+        <h5 class="card-header bg-success text-white">Vehicle Details</h5>
+        <div class="card-body">
+            <div class="row g-3 mt-1 mb-3">
+                <div class="col-12">
+                    <label class="form-label">Vehicle Type</label>
+                    <input type="text" class="form-control bg-white border border-1" value="{{ vehicle.vehicle_type }}"
+                        readonly>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Vehicle Number</label>
+                    <input type="text" class="form-control bg-white border border-1"
+                        value="{{ vehicle.vehicle_number }}" readonly>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Chassis Number</label>
+                    <input type="text" class="form-control bg-white border border-1"
+                        value="{{ vehicle.chassis_number }}" readonly>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Fuel Type</label>
+                    <input type="text" class="form-control bg-white border border-1" value="{{ vehicle.fuel_type }}"
+                        readonly>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5 card mx-auto mb-4">
+        <h5 class="card-header bg-secondary text-white">Change Password</h5>
+        <div class="card-body">
+            <form class="needs-validation" method="post" action=""
+                oninput='cn_password.setCustomValidity(cn_password.value != n_password.value ? "Confirm Passwords does not match with Password" : "")'
+                novalidate>
+                {% csrf_token %}
+                <div class="row g-3 mt-1 mb-3">
+                    <div class="col-12">
+                        <label for="cPassword" class="form-label">Current Password</label>
+                        <input type="password" class="form-control" id="cPassword" name="c_password" placeholder=""
+                            value="" required>
+                        <div class="invalid-feedback">
+                            Please enter current password!
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="nPassword" class="form-label">New Password</label>
+                        <input type="password" class="form-control" id="nPassword" name="n_password" placeholder=""
+                            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" value=""
+                            required>
+                        <div class="invalid-feedback">
+                            Valid password is required. (Minimum eight characters, at least one uppercase letter, one
+                            lowercase letter, one number and one special character.)
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="cnPassword" class="form-label">Confirm New Password</label>
+                        <input type="password" class="form-control" id="cnPassword" name="cn_password" placeholder=""
+                            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" value=""
+                            required>
+                        <div class="invalid-feedback">
+                            Confirm New Password must be match with New Password.
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <button class="mt-4 w-100 btn btn-primary btn-md" type="submit">Change Password</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- form-validation JS -->
+<script src="{% static 'js/form-validation.js' %}"></script>
+{% endblock %}

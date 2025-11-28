@@ -1,0 +1,82 @@
+{% extends 'fuel_station/base.html' %}
+{% load static %}
+
+{% block title %}Add Fuel Stock | Power Fuel{% endblock %}
+
+{% block styles %}
+<style>
+    .container {
+        max-width: 960px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Add Fuel Stock</h1>
+</div>
+
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-8 col-xl-4">
+        <h4 class="mt-3 mb-4 text-center">Add Fuel Stock Form</h4>
+        <form class="needs-validation" method="post" enctype="multipart/form-data" action="{% url 'add_fuel_stock' %}"
+            novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-12">
+                    <label for="fuelType" class="form-label">Fuel Type</label>
+                    <select class="form-select" id="fuelType" name="fuel-type" required>
+                        <option selected disabled value="">Select Fuel Type</option>
+                        <option value="Petrol">Petrol</option>
+                        <option value="Diesel">Diesel</option>
+                    </select>
+                    <div class="invalid-feedback">
+                        Please select the fuel type.
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label for="fuelStock" class="form-label">Fuel Stock</label>
+                    <div class="input-group has-validation">
+                        <input type="number" class="form-control" id="fuelStock" name="fuel-stock"  placeholder=""
+                            value="" required>
+                        <span class="input-group-text">Ltr(s)</span>
+                        <div class="invalid-feedback">
+                            Valid fuel stock is required.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <button class="mt-4 w-100 btn btn-primary btn-lg" type="submit">Add Fuel Stock</button>
+                </div>
+
+                <div class="mt-5 mb-3">
+                    {% for message in messages %}
+                    <div class="alert {{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block content2 %}{% endblock %}
+
+{% block scripts %}
+<!-- form-validation JS -->
+<script src="{% static 'js/form-validation.js' %}"></script>
+
+<script>
+    $(function () {
+        $('.nav li a').each(function () {
+            $('a.fuel-stocks').addClass('active');
+        });
+    });
+</script>
+{% endblock %}

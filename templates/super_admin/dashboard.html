@@ -1,0 +1,107 @@
+{% extends 'super_admin/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | Power Fuel{% endblock %}
+
+{% block styles %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Dashboard</h1>
+</div>
+
+<div class="row mb-2">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header h5">Requests</div>
+            <div class="card-body">
+                <p class="card-title">Total Requests</p>
+                <h3 class="card-text text-end">{{ requests_count }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header h5">Fuel Stations</div>
+            <div class="card-body">
+                <p class="card-title">Total Fuel Stations</p>
+                <h3 class="card-text text-end">{{ fs_count }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-header h5">Consumers</div>
+            <div class="card-body">
+                <p class="card-title">Total Consumers</p>
+                <h3 class="card-text text-end">{{ consumers_conunt }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-2">
+    <div class="col-12">
+        <div
+            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h5">Recently Registered Fuel Stations </h1>
+        </div>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Branch Code</th>
+                    <th scope="col">Station</th>
+                    <th scope="col">Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fs in recent_fs %}
+                <tr>
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td>{{ fs.branch_code }}</td>
+                    <td>{{ fs.branch_name }}</td>
+                    <td>{{ fs.location }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="row mb-2">
+    <div class="col-12">
+        <div
+            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h5">Recently Registered Consumers </h1>
+        </div>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Vehicle Type</th>
+                    <th scope="col">Fuel Type</th>
+                    <th scope="col">Fuel Quota</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for con in recent_consumers %}
+                <tr>
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td>{{ con.consumer.user.fullname }}</td>
+                    <td>{{ con.vehicle_type }}</td>
+                    <td>{{ con.fuel_type }}</td>
+                    <td>{{ con.fuel_quota }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'consumer/base.html' %}
+{% load static %}
+
+{% block title %}Stations List | Power Fuel{% endblock %}
+
+{% block styles %}
+<!-- Datatable CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.1/css/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.4.0/css/responsive.dataTables.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="p-3">
+    <div class="col-lg-5 card mx-auto mb-4">
+        <h5 class="card-header bg-secondary text-white">Stations List</h5>
+        <div class="card-body">
+            <table id="stationsList" class="table table-striped dt-responsive nowrap w-100">
+                <thead>
+                    <th class="text-center">Stations List</th>
+                </thead>
+                <tbody>
+                    {% for fs in fs_list %}
+                    <tr>
+                        <td class="align-middle">
+                            <h6 class="mb-2">{{ fs.branch_code }}</h6>
+                            <p>{{ fs.branch_name }}</p>
+                            <p>{{ fs.location }}</p>
+                        </td>
+                    </tr>                    
+                    {% endfor %}
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Datatable JS -->
+<script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.1/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.4.0/js/dataTables.responsive.min.js"></script>
+<script src="{% static 'js/datatable.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'super_admin/base.html' %}
+{% load static %}
+
+{% block title %}Edit Fuel Station | Power Fuel{% endblock %}
+
+{% block styles %}
+<style>
+    .container {
+        max-width: 960px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Edit Fuel Station</h1>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-8 col-xl-4">
+        <h4 class="mt-3 mb-4 text-center">Fuel Station Edit Form</h4>
+        {% for fs in fsObj %}
+        <form class="needs-validation" method="post" enctype="multipart/form-data"
+            action="{% url 'edit_fuel_station' fs.id %}" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-12">
+                    <label for="branchCode" class="form-label">Branch Code</label>
+                    <input type="text" class="form-control" id="branchCode" name="branch-code" placeholder="BRXXXXXX"
+                        value="{{ fs.fuelstation__branch_code}}" disabled>
+                </div>
+
+                <div class="col-12">
+                    <label for="branchName" class="form-label">Branch Name</label>
+                    <input type="text" class="form-control" id="branchName" name="branch-name" placeholder=""
+                        value="{{ fs.fuelstation__branch_name }}" required>
+                    <div class="invalid-feedback">
+                        Branch name is required.
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label for="managerName" class="form-label">Manager Name</label>
+                    <input type="text" class="form-control" id="managerName" name="manager-name" placeholder=""
+                        value="{{ fs.fuelstation__manager }}" required>
+                    <div class="invalid-feedback">
+                        Manager name is required.
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com"
+                        value="{{ fs.email }}" disabled>
+                </div>
+
+                <div class="col-12">
+                    <label for="address" class="form-label">Location Address</label>
+                    <input type="text" class="form-control" id="address" name="location-address" placeholder=""
+                        value="{{ fs.fuelstation__location }}" disabled>
+                </div>
+
+                <div class="col-12">
+                    <label for="status" class="form-label">Active Status</label>
+                    <select class="form-select" name="status">
+                        <option selected disabled value="">Select Status</option>
+                        <option value="True" {% if fs.active_status %} selected {% endif %}>Active</option>
+                        <option value="False" {% if not fs.active_status %} selected {% endif %}>Inactive</option>
+                    </select>
+                    <div class="invalid-feedback">
+                        Please select a status.
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <button class="mt-4 w-100 btn btn-primary btn-lg" type="submit">Edit Fuel
+                        Station</button>
+                </div>
+
+                <div class="mt-5 mb-3">
+                    {% for message in messages %}
+                    <div class="alert {{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </form>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block content2 %}{% endblock %}
+
+{% block scripts %}
+<!-- form-validation JS -->
+<script src="{% static 'js/form-validation.js' %}"></script>
+
+<script>
+    $(function () {
+        $('.nav li a').each(function () {
+            $('a.fuel-stations').addClass('active');
+        });
+    });
+</script>
+{% endblock %}
